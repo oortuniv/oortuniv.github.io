@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Loop Practice for YouTube</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #065fd4;
+            border-bottom: 2px solid #065fd4;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #212529;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #495057;
+        }
+        .metadata {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #065fd4;
+            margin-bottom: 30px;
+        }
+        .no-collect {
+            color: #dc3545;
+        }
+        ul {
+            padding-left: 25px;
+        }
+        .summary {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+            font-weight: 500;
+        }
+        a {
+            color: #065fd4;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Privacy Policy for Loop Practice for YouTube</h1>
+
+    <div class="metadata">
+        <strong>Last Updated:</strong> December 3, 2026<br>
+        <strong>Effective Date:</strong> December 29, 2025
+    </div>
+
+    <h2>Introduction</h2>
+    <p>Loop Practice for YouTube ("we", "our", or "the Extension") is committed to protecting your privacy. This Privacy Policy explains how our Chrome Extension collects, uses, and safeguards your information.</p>
+
+    <h2>Information We Collect</h2>
+
+    <h3>Data Stored by the Extension</h3>
+    <p>Loop Practice for YouTube stores the following data in your browser:</p>
+    <ol>
+        <li><strong>Loop Section Data</strong> (Chrome extension storage, <code>chrome.storage.sync</code>) — only for videos where you saved practice settings
+            <ul>
+                <li>Start and end times, labels, playback speeds and grouping of practice sections</li>
+                <li>Tempo (BPM), time signature and beat sync offset (first downbeat timing)</li>
+                <li>Per-section options such as metronome on/off, pre-roll (count-in) and Speed Trainer settings</li>
+                <li>The YouTube video ID, title and channel name (shown in the practice panel)</li>
+            </ul>
+        </li>
+        <li><strong>Extension Options</strong> (Chrome extension storage, <code>chrome.storage.sync</code>)
+            <ul>
+                <li>Settings from the options page, such as pre-roll (count-in) when a loop restarts</li>
+            </ul>
+        </li>
+        <li><strong>Panel Layout</strong> (the YouTube page's local storage on www.youtube.com)
+            <ul>
+                <li>Which section cards are expanded or collapsed</li>
+            </ul>
+        </li>
+    </ol>
+    <p>The metronome volume is kept only while the page is open and is not saved. Metronome clicks are generated on your device.</p>
+
+    <h3>Data We DO NOT Collect</h3>
+    <ul class="no-collect">
+        <li>❌ Personal information (name, email, address)</li>
+        <li>❌ Browsing history outside of YouTube</li>
+        <li>❌ YouTube watch history (the current version stores only videos where you save practice settings, as listed above; see "Versions 0.8.0 and Earlier" below)</li>
+        <li>❌ Credit card or payment information</li>
+        <li>❌ Location data</li>
+        <li>❌ Device information beyond what's necessary for the extension to function</li>
+    </ul>
+
+    <h3>Versions 0.8.0 and Earlier</h3>
+    <p>Versions 0.8.0 and earlier differed from the current version:</p>
+    <ul>
+        <li>They saved the video ID, title and channel name of every YouTube video page you opened, even without practice settings, in the same Chrome extension storage (synced by Chrome Sync if it is on). When the extension updates to a later version, these entries are removed automatically</li>
+        <li>They also ran on other youtube.com subdomains, such as music.youtube.com and m.youtube.com</li>
+    </ul>
+
+    <h2>How We Use Your Information</h2>
+    <p>The data collected is used <strong>exclusively</strong> for:</p>
+    <ol>
+        <li><strong>Functionality:</strong> Storing your practice loop configurations for each YouTube video</li>
+        <li><strong>Persistence:</strong> Remembering your settings when you return to a video</li>
+        <li><strong>Synchronization:</strong> Optionally syncing your loop data across your Chrome browsers (if Chrome Sync is turned on)</li>
+        <li><strong>Audio Generation:</strong> Creating metronome click sounds locally using Web Audio API (no audio is recorded or transmitted)</li>
+    </ol>
+
+    <h2>Data Storage and Security</h2>
+
+    <h3>Storage in Your Browser</h3>
+    <ul>
+        <li>Loop data and options are stored with Chrome's extension storage (<code>chrome.storage.sync</code>) in your Chrome profile</li>
+        <li>The panel layout is stored in the YouTube page's local storage on www.youtube.com</li>
+        <li>The extension never sends your data to us or to any third party</li>
+        <li>We do not operate any backend servers or databases</li>
+    </ul>
+
+    <h3>Chrome Sync (Optional)</h3>
+    <ul>
+        <li>If you're signed into Chrome with sync turned on, Chrome transmits your loop data and options to Google's servers to sync them across your devices</li>
+        <li>This sync is handled entirely by Google's Chrome Sync service</li>
+        <li>We have no access to this synced data</li>
+        <li>You can disable Chrome Sync in your Chrome settings</li>
+    </ul>
+
+    <h2>Third-Party Services</h2>
+
+    <h3>YouTube</h3>
+    <ul>
+        <li>This extension operates on YouTube.com</li>
+        <li>YouTube's own privacy policy applies to your use of their service</li>
+    </ul>
+
+    <h3>Google Search (only when you click it)</h3>
+    <ul>
+        <li>In the Beat Sync setup, the "Search" button opens a Google search for the video title followed by "BPM" in a new tab</li>
+        <li>This happens only when you click the button. Google's privacy policy applies to that search</li>
+    </ul>
+
+    <h3>No Analytics or Tracking</h3>
+    <ul>
+        <li>We do <strong>not</strong> use Google Analytics</li>
+        <li>We do <strong>not</strong> use any third-party tracking services</li>
+        <li>We do <strong>not</strong> collect usage statistics</li>
+        <li>We do <strong>not</strong> serve advertisements</li>
+    </ul>
+
+    <h2>Data Retention</h2>
+    <ul>
+        <li>Your loop data and options remain stored until you:
+            <ul>
+                <li>Manually delete loops using the extension</li>
+                <li>Uninstall the extension</li>
+                <li>Clear your Chrome browsing data/storage</li>
+            </ul>
+        </li>
+        <li>The panel layout remains in the YouTube page's local storage until you clear site data for youtube.com</li>
+        <li>We do not have the ability to access or delete your data remotely</li>
+    </ul>
+
+    <h2>Your Rights</h2>
+    <p>You have the right to:</p>
+    <ol>
+        <li><strong>Access:</strong> View the data saved for the current video in the practice panel</li>
+        <li><strong>Delete:</strong> Remove any or all loop sections at any time</li>
+        <li><strong>Export:</strong> There is no export feature at this time</li>
+        <li><strong>Opt-out:</strong> Uninstall the extension to stop all data collection</li>
+    </ol>
+
+    <h2>Children's Privacy</h2>
+    <p>Loop Practice for YouTube does not knowingly collect information from children under 13. The extension is designed for musicians and learners of all ages practicing with YouTube videos.</p>
+
+    <h2>Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do:</p>
+    <ul>
+        <li>We will update the "Last Updated" date at the top</li>
+        <li>Significant changes will be noted in the extension's update notes</li>
+        <li>Continued use of the extension after changes constitutes acceptance</li>
+    </ul>
+
+    <h2>Permissions Explained</h2>
+    <p>Our extension requests the following Chrome permissions:</p>
+    <ul>
+        <li><strong>storage:</strong> To save your loop configurations and options with Chrome's extension storage (<code>chrome.storage.sync</code>)</li>
+        <li><strong>Site access (www.youtube.com):</strong> To show the loop practice panel on YouTube video pages and control the video's playback. The current version does not run on any other website (see "Versions 0.8.0 and Earlier")</li>
+    </ul>
+    <p>These are the <strong>minimum permissions required</strong> for the extension to function. We do not request any additional permissions beyond what is necessary.</p>
+
+    <h2>Contact Us</h2>
+    <p>If you have questions about this Privacy Policy or our privacy practices:</p>
+    <ul>
+        <li><strong>Email:</strong> <a href="mailto:oortuniv@gmail.com">oortuniv@gmail.com</a></li>
+    </ul>
+
+    <h2>Compliance</h2>
+    <p>This extension complies with:</p>
+    <ul>
+        <li>Chrome Web Store Developer Program Policies</li>
+        <li>General Data Protection Regulation (GDPR)</li>
+        <li>California Consumer Privacy Act (CCPA)</li>
+    </ul>
+
+    <h2>Data Processing Basis (GDPR)</h2>
+    <p>For users in the EU, our legal basis for processing your data is:</p>
+    <ul>
+        <li><strong>Consent:</strong> By installing and using the extension</li>
+        <li><strong>Legitimate Interest:</strong> Providing the core functionality you requested</li>
+    </ul>
+
+    <h2>Your GDPR Rights</h2>
+    <p>EU users have additional rights:</p>
+    <ul>
+        <li>Right to access your data</li>
+        <li>Right to rectification</li>
+        <li>Right to erasure ("right to be forgotten")</li>
+        <li>Right to restrict processing</li>
+        <li>Right to data portability</li>
+        <li>Right to object</li>
+    </ul>
+    <p>To exercise these rights, uninstall the extension or contact us at the email above.</p>
+
+    <div class="summary">
+        <strong>Summary:</strong> Loop Practice for YouTube stores your practice loop data in your browser. We don't collect personal information, don't use analytics, and never send your data to us or any third party (Chrome Sync, if you turn it on, is handled by Google, and the BPM search opens Google only when you click it). Your privacy is fully protected.
+    </div>
+</body>
+</html>
