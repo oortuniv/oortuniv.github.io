@@ -57,7 +57,7 @@
     <h1>Privacy Policy for Loop Practice for YouTube</h1>
 
     <div class="metadata">
-        <strong>Last Updated:</strong> December 3, 2026<br>
+        <strong>Last Updated:</strong> December 5, 2026<br>
         <strong>Effective Date:</strong> December 29, 2025
     </div>
 
@@ -74,6 +74,7 @@
                 <li>Start and end times, labels, playback speeds and grouping of practice sections</li>
                 <li>Tempo (BPM), time signature and beat sync offset (first downbeat timing)</li>
                 <li>Per-section options such as metronome on/off, pre-roll (count-in) and Speed Trainer settings</li>
+                <li>The pitch (key) you set for the video, in semitones</li>
                 <li>The YouTube video ID, title and channel name (shown in the practice panel)</li>
             </ul>
         </li>
@@ -89,6 +90,7 @@
         </li>
     </ol>
     <p>The metronome volume is kept only while the page is open and is not saved. Metronome clicks are generated on your device.</p>
+    <p>When you change the pitch, the video's sound is processed in your browser to shift its key. The audio is never recorded, stored or sent anywhere.</p>
 
     <h3>Data We DO NOT Collect</h3>
     <ul class="no-collect">
@@ -113,7 +115,7 @@
         <li><strong>Functionality:</strong> Storing your practice loop configurations for each YouTube video</li>
         <li><strong>Persistence:</strong> Remembering your settings when you return to a video</li>
         <li><strong>Synchronization:</strong> Optionally syncing your loop data across your Chrome browsers (if Chrome Sync is turned on)</li>
-        <li><strong>Audio Generation:</strong> Creating metronome click sounds locally using Web Audio API (no audio is recorded or transmitted)</li>
+        <li><strong>Audio Processing:</strong> Creating metronome click sounds and shifting the pitch of the video's sound locally using Web Audio API (no audio is recorded, stored or transmitted)</li>
     </ol>
     <p>The use of information received by this extension adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use</a> requirements.</p>
 
@@ -194,7 +196,7 @@
     <p>Our extension requests the following Chrome permissions:</p>
     <ul>
         <li><strong>storage:</strong> To save your loop configurations and options with Chrome's extension storage (<code>chrome.storage.sync</code>)</li>
-        <li><strong>Site access (www.youtube.com):</strong> To show the loop practice panel on YouTube video pages and control the video's playback. The current version does not run on any other website (see "Versions 0.8.0 and Earlier")</li>
+        <li><strong>Site access (www.youtube.com):</strong> To show the loop practice panel on YouTube video pages and control the video's playback and pitch. The current version does not run on any other website (see "Versions 0.8.0 and Earlier")</li>
     </ul>
     <p>These are the <strong>minimum permissions required</strong> for the extension to function. We do not request any additional permissions beyond what is necessary.</p>
 
