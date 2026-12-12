@@ -69,39 +69,59 @@
     <h3>Data Stored by the Extension</h3>
     <p>Loop Practice for YouTube stores the following data in your browser:</p>
     <ol>
-        <li><strong>Loop Section Data</strong> (Chrome extension storage, <code>chrome.storage.sync</code>) — only for videos where you saved practice settings
+        <li><strong>Loop Section Data</strong> (Chrome extension storage, <code>chrome.storage.sync</code>) — only for videos where you saved practice settings, or where Listen and map (including automatic listening, if you turned it on) set a tempo
             <ul>
-                <li>Start and end times, labels, playback speeds and grouping of practice sections</li>
+                <li>Start and end times, labels, playback speeds and grouping of practice sections, and which line each one sits on in the timeline</li>
                 <li>Tempo (BPM), time signature and beat sync offset (first downbeat timing), and whether the video uses a song beat map</li>
                 <li>Per-section options such as metronome on/off, pre-roll (count-in) and Speed Trainer settings</li>
                 <li>The pitch (key) you set for the video, in semitones</li>
                 <li>The YouTube video ID, title and channel name (shown in the practice panel)</li>
             </ul>
         </li>
-        <li><strong>Song Beat Maps</strong> (Chrome extension storage on this device, <code>chrome.storage.local</code>) — only for videos where you applied a Full song detection
+        <li><strong>Song Beat Maps</strong> (Chrome extension storage on this device, <code>chrome.storage.local</code>) — only for videos where you applied a Full song detection or Listen and map finished listening
             <ul>
                 <li>The time of each beat in the song and which beats start a bar</li>
                 <li>Where each part of the song (intro, verse, chorus and so on) starts, its name, which parts sound alike, and how many beats early its loop starts</li>
                 <li>Not synced by Chrome Sync. Copied to your other browsers only if you turn on Google Drive sync (see "Google Drive Sync (Optional)" below)</li>
+                <li>A rough outline of how loud the song is over time (one number for every tenth of a second, not the sound itself), used to draw the waveform in the timeline. It stays on this device only, is not copied by Google Drive sync, and is deleted with the video's saved settings</li>
             </ul>
         </li>
         <li><strong>Extension Options</strong> (Chrome extension storage, <code>chrome.storage.sync</code>)
             <ul>
-                <li>Settings from the options page, such as pre-roll (count-in) when a loop restarts</li>
+                <li>Settings from the options page: pre-roll (count-in) when a loop restarts, the display language, and whether to listen automatically to new videos (off unless you turn it on)</li>
             </ul>
         </li>
-        <li><strong>Panel Layout</strong> (the YouTube page's local storage on www.youtube.com)
+        <li><strong>Playlists</strong> (Chrome extension storage, <code>chrome.storage.sync</code>) — only if you make playlists on the &quot;My videos&quot; page or in the mobile app
             <ul>
-                <li>Which section cards are expanded or collapsed</li>
+                <li>Each playlist's name and the IDs of the videos in it, in order</li>
+                <li>Synced like the loop section data (Chrome Sync, and Google Drive sync if you turn it on)</li>
+            </ul>
+        </li>
+        <li><strong>Panel Layout and Playback State</strong> (the YouTube page's storage on www.youtube.com)
+            <ul>
+                <li>Which section cards are expanded or collapsed (local storage)</li>
+                <li>While you play a playlist, which playlist and position you are on and whether it moves on automatically, only for that tab (session storage, cleared when the tab closes)</li>
+                <li>YouTube's own remembered playback speed for the tab is set back to your usual speed, so a loop's speed does not carry over to other videos (session storage)</li>
+            </ul>
+        </li>
+        <li><strong>Panel Hints</strong> (Chrome extension storage on this device, <code>chrome.storage.local</code>, never synced)
+            <ul>
+                <li>The IDs of up to 200 videos where you chose &quot;Not now&quot; on the &quot;Map this song&quot; card (or canceled automatic listening), so the card stays hidden for them</li>
+                <li>Whether the timeline has already been opened for you once after your first song map</li>
+            </ul>
+        </li>
+        <li><strong>Looked-up Video Titles</strong> (Chrome extension storage on this device, <code>chrome.storage.local</code>, never synced) — only for saved videos whose title was not known
+            <ul>
+                <li>The title and channel name the &quot;My videos&quot; page received from YouTube for that video (see &quot;Third-Party Services&quot;), kept to show in the list</li>
             </ul>
         </li>
     </ol>
-    <p>Each of the first three items above (loop section data, song beat maps and extension options) also stores the time it was last saved, so that the most recent change is kept when the same item changes in more than one place.</p>
-    <p>If you turn on Google Drive sync, these three items are also copied to a hidden app folder in your own Google Drive (see "Google Drive Sync (Optional)" below).</p>
+    <p>Each of the first four items above (loop section data, song beat maps, extension options and playlists) also stores the time it was last saved, so that the most recent change is kept when the same item changes in more than one place.</p>
+    <p>If you turn on Google Drive sync, these four items are also copied to a hidden app folder in your own Google Drive (see "Google Drive Sync (Optional)" below).</p>
     <p>The metronome volume is kept only while the page is open and is not saved. Metronome clicks are generated on your device.</p>
     <p>When you change the pitch, the video's sound is processed in your browser to shift its key. The audio is never recorded, stored or sent anywhere.</p>
 
-    <p>When you use Auto-detect (in the Beat Sync setup or a loop's menu) or Full song, the extension listens to the video's sound as it plays and analyzes it in your browser with a beat-detection model included in the extension, to find the tempo, time signature and first downbeat. For Full song it also compares how the sound changes from bar to bar (chords, instruments, loudness) to find the song's parts. Auto-detect listens for about 30 seconds (a loop's detection listens to the loop as it repeats), never more than two minutes. Full song listens while you play the song, up to the whole video (videos up to 30 minutes long). The sound is held only in memory until the analysis ends or you cancel it, and is never saved or sent anywhere. Only the results you choose to apply are saved: the tempo, time signature and beat sync offset listed above, and for Full song the song beat map with the song's parts.</p>
+    <p>When you use Auto-detect (in the Beat Sync setup or a loop's menu), Full song or Listen and map (the button on a new video's panel), or, if you turn on "Listen automatically to new videos" in the options, when a video without a BPM plays from the start, the extension listens to the video's sound as it plays and analyzes it in your browser with a beat-detection model included in the extension, to find the tempo, time signature and first downbeat. For Full song it also compares how the sound changes from bar to bar (chords, instruments, loudness) to find the song's parts. Auto-detect listens for about 30 seconds (a loop's detection listens to the loop as it repeats), never more than two minutes. Full song and Listen and map listen while you play the song, up to the whole video (videos up to 30 minutes long). The sound is held only in memory until the analysis ends or you cancel it, and is never saved or sent anywhere. Only the results are saved: the tempo, time signature and beat sync offset listed above, and for Full song and Listen and map the song beat map with the song's parts and the loudness outline for the timeline. Auto-detect and Full song save them when you choose to apply them. Listen and map is for videos with no beat settings yet, so it applies the tempo as soon as it is found (after about 30 seconds) and the song beat map once it has heard the song (if you changed the beat settings while it listened, it asks first); you can change or remove them afterwards. Automatic listening is off unless you turn it on.</p>
 
     <h3>Data We DO NOT Collect</h3>
     <ul class="no-collect">
@@ -127,7 +147,7 @@
         <li><strong>Functionality:</strong> Storing your practice loop configurations for each YouTube video</li>
         <li><strong>Persistence:</strong> Remembering your settings when you return to a video</li>
         <li><strong>Synchronization:</strong> Optionally syncing your loop data across your Chrome browsers, with Chrome Sync (if it is turned on) or with Google Drive sync (if you connect it)</li>
-        <li><strong>Audio Processing:</strong> Creating metronome click sounds, shifting the pitch of the video's sound, and, when you use Auto-detect or Full song, analyzing the sound to find the beat, all locally on your device (no audio is saved or transmitted)</li>
+        <li><strong>Audio Processing:</strong> Creating metronome click sounds, shifting the pitch of the video's sound, and, when you use Auto-detect, Full song or Listen and map (or turn on automatic listening), analyzing the sound to find the beat, all locally on your device (no audio is saved or transmitted)</li>
     </ol>
     <p>The use of information received by this extension adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use</a> requirements.</p>
     <p>Loop Practice for YouTube's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -155,7 +175,7 @@
     <ul>
         <li>Google Drive sync is off unless you turn it on with "Connect Google Drive" on the extension's options page. It works in Google Chrome</li>
         <li>When you connect, Google shows its own sign-in and consent screen. The extension asks only to "see, create, and delete its own configuration data in your Google Drive" (the <code>drive.appdata</code> scope). It cannot see or change any other file in your Google Drive, and it does not ask for your name, email address or profile</li>
-        <li>What is stored: the loop section data, song beat maps and extension options listed above, including the video IDs, titles and channel names and the time each item was last saved. Each video's loop data, each song beat map and the options are stored as separate files in a hidden app data folder in your Google Drive that only this extension can open. When you delete an item, its contents are removed but a small marker with only the item's name (such as the video ID) and the time it was deleted is kept there, so that the item is not restored from another browser. These markers stay until you delete the extension's data from Google Drive. Like other files in Google Drive, earlier versions of these files may be kept by Google Drive for up to 30 days. The panel layout is not stored in Google Drive</li>
+        <li>What is stored: the loop section data, song beat maps, extension options and playlists listed above, including the video IDs, titles and channel names and the time each item was last saved. Each video's loop data, each song beat map, each playlist and the options are stored as separate files in a hidden app data folder in your Google Drive that only this extension can open. When you delete an item, its contents are removed but a small marker with only the item's name (such as the video ID) and the time it was deleted is kept there, so that the item is not restored from another browser. These markers stay until you delete the extension's data from Google Drive. Like other files in Google Drive, earlier versions of these files may be kept by Google Drive for up to 30 days. The panel layout is not stored in Google Drive</li>
         <li>The extension's background in your browser sends this data directly to the Google Drive API over an encrypted connection (HTTPS). The data is never sent to us, and we cannot access your Google Drive</li>
         <li>It syncs when you connect, when Chrome starts, when Chrome or the extension is updated, a few seconds after you change something, every 15 minutes while Chrome is running, and when you click "Sync now"</li>
         <li>Sign-in and access tokens are handled by Chrome. The extension never sees your password and does not store the access token</li>
@@ -166,12 +186,25 @@
         <li>Uninstalling the extension does not delete the data in your Google Drive. Delete it as described above</li>
     </ul>
 
+    <h2>Loop Practice Mobile App (Test Version)</h2>
+    <p>The mobile app for iPhone and Android is currently available only as a test version (TestFlight and a test APK). It runs the same practice panel as the extension inside the app:</p>
+    <ul>
+        <li>It stores the same kinds of data as the extension (loop section data, song beat maps with the loudness outline, options and playlists) in the app's own storage on your device, together with the app's settings (such as &quot;Video only&quot;) and the titles and channel names it looked up for saved videos. Deleting the app deletes this data from the device</li>
+        <li>YouTube videos open in a view of m.youtube.com inside the app. YouTube's privacy policy applies, and YouTube may keep its own cookies in the app as it does in a browser</li>
+        <li>Pitch shifting and beat detection run on the device, as in the extension. The sound is never saved or sent anywhere</li>
+        <li>Google Drive sync (optional) works as described above and uses the same hidden app data folder, so the app and the extension can share your loops. The app connects with Google Sign-In and asks for the same <code>drive.appdata</code> scope. Google Sign-In also gives the app your basic Google profile (name, email address and profile picture) as part of signing in, and the sign-in library keeps it on the device to stay signed in; the app itself does not use, show or send it</li>
+        <li>To receive app updates, the app checks Expo's update service (EAS Update) for new versions. That request contains technical details such as the platform, the app and update version and a random installation identifier, and none of your practice data</li>
+    </ul>
+
     <h2>Third-Party Services</h2>
 
     <h3>YouTube</h3>
     <ul>
         <li>This extension operates on YouTube.com</li>
         <li>YouTube's own privacy policy applies to your use of their service</li>
+        <li>The &quot;My videos&quot; page lists the videos you saved practice settings for and loads each video's thumbnail image from YouTube's image server (i.ytimg.com), the same way YouTube shows it. This request includes the video ID, as any YouTube page does</li>
+        <li>The mobile app's saved video list shows the same thumbnails</li>
+        <li>The &quot;My videos&quot; page and the mobile app's saved video list also ask YouTube for the title and channel name of a saved video whose title is not known on the device (www.youtube.com/oembed, with the video ID only), and keep them on the device to show in the list. They are not synced</li>
     </ul>
 
     <h3>Google Drive (only if you connect it)</h3>
@@ -196,14 +229,15 @@
 
     <h2>Data Retention</h2>
     <ul>
-        <li>Your loop data, song beat maps and options remain stored until you:
+        <li>Your loop data, song beat maps, options and playlists remain stored until you:
             <ul>
-                <li>Manually delete loops or remove a song map using the extension</li>
+                <li>Manually delete loops or remove a song map using the extension, or delete a video's saved settings or a playlist on the &quot;My videos&quot; page</li>
                 <li>Uninstall the extension</li>
                 <li>Clear your Chrome browsing data/storage</li>
             </ul>
         </li>
-        <li>The panel layout remains in the YouTube page's local storage until you clear site data for youtube.com</li>
+        <li>The panel layout remains in the YouTube page's local storage until you clear site data for youtube.com; the playlist playback state ends when you close the tab</li>
+        <li>Data kept only on this device (the timeline's loudness outline, panel hints, looked-up titles and the Google Drive sync status) is removed when you uninstall the extension</li>
         <li>If you turned on Google Drive sync, the copy in your Google Drive remains until you delete it with "Disconnect" or in Google Drive's settings (see "Google Drive Sync (Optional)"). Uninstalling the extension does not delete it</li>
         <li>We do not have the ability to access or delete your data remotely</li>
     </ul>
@@ -211,8 +245,8 @@
     <h2>Your Rights</h2>
     <p>You have the right to:</p>
     <ol>
-        <li><strong>Access:</strong> View the data saved for the current video in the practice panel</li>
-        <li><strong>Delete:</strong> Remove any or all loop sections, or a video's song beat map, at any time, and delete the Google Drive copy with "Disconnect"</li>
+        <li><strong>Access:</strong> View the data saved for the current video in the practice panel, and every video you saved settings for on the &quot;My videos&quot; page</li>
+        <li><strong>Delete:</strong> Remove any or all loop sections, or a video's song beat map, at any time, delete a video's saved settings or a playlist on the &quot;My videos&quot; page, and delete the Google Drive copy with "Disconnect"</li>
         <li><strong>Export:</strong> There is no export feature at this time</li>
         <li><strong>Opt-out:</strong> Disconnect Google Drive sync on the options page, or uninstall the extension to stop all data collection</li>
     </ol>
@@ -231,10 +265,10 @@
     <h2>Permissions Explained</h2>
     <p>Our extension requests the following Chrome permissions:</p>
     <ul>
-        <li><strong>storage:</strong> To save your loop configurations and options with Chrome's extension storage (<code>chrome.storage.sync</code>), and song beat maps on this device (<code>chrome.storage.local</code>)</li>
+        <li><strong>storage:</strong> To save your loop configurations, playlists and options with Chrome's extension storage (<code>chrome.storage.sync</code>), and song beat maps, the timeline's loudness outline, panel hints, looked-up titles and the Google Drive sync status on this device (<code>chrome.storage.local</code>)</li>
         <li><strong>identity:</strong> To connect your Google Drive when you turn on Google Drive sync. Chrome shows Google's sign-in and consent screen, and the extension asks only for access to its own hidden app data folder in your Google Drive</li>
         <li><strong>alarms:</strong> To sync with your Google Drive every 15 minutes while Google Drive sync is on</li>
-        <li><strong>Site access (www.youtube.com):</strong> To show the loop practice panel on YouTube video pages and control the video's playback and pitch. The current version does not run on any other website (see "Versions 0.8.0 and Earlier")</li>
+        <li><strong>Site access (www.youtube.com):</strong> To show the loop practice panel on YouTube video pages and control the video's playback and pitch, and for the "My videos" page to ask YouTube for the title and channel name of a saved video whose title is not known (see "Third-Party Services"). The current version does not run on any other website (see "Versions 0.8.0 and Earlier")</li>
     </ul>
     <p>These are the <strong>minimum permissions required</strong> for the extension to function. We do not request any additional permissions beyond what is necessary.</p>
 
@@ -272,7 +306,7 @@
     <p>To exercise these rights, uninstall the extension or contact us at the email above.</p>
 
     <div class="summary">
-        <strong>Summary:</strong> Loop Practice for YouTube stores your practice loop data in your browser, and in a hidden app folder in your own Google Drive if you turn on Google Drive sync. We don't collect personal information, don't use analytics, and never send your data to us or any third party (Chrome Sync and Google Drive sync, if you turn them on, go to your own Google Account, and the BPM search opens Google only when you click it). Your privacy is fully protected.
+        <strong>Summary:</strong> Loop Practice for YouTube stores your practice loop data in your browser, and in a hidden app folder in your own Google Drive if you turn on Google Drive sync. We don't collect personal information, don't use analytics, and never send your data to us or any third party (Chrome Sync and Google Drive sync, if you turn them on, go to your own Google Account, the &quot;My videos&quot; page loads thumbnails and missing titles from YouTube, and the BPM search opens Google only when you click it).
     </div>
 </body>
 </html>
