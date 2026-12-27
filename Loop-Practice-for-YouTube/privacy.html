@@ -57,12 +57,12 @@
     <h1>Privacy Policy for Loop Practice for YouTube</h1>
 
     <div class="metadata">
-        <strong>Last Updated:</strong> December 15, 2026<br>
+        <strong>Last Updated:</strong> December 23, 2026<br>
         <strong>Effective Date:</strong> December 29, 2025
     </div>
 
     <h2>Introduction</h2>
-    <p>Loop Practice for YouTube ("we", "our", or "the Extension") is committed to protecting your privacy. This Privacy Policy explains how our Chrome Extension collects, uses, and safeguards your information.</p>
+    <p>Loop Practice for YouTube ("we", "our", or "the Extension") is committed to protecting your privacy. This Privacy Policy covers our Chrome extension, mobile app and optional feedback form.</p>
 
     <h2>Information We Collect</h2>
 
@@ -117,6 +117,13 @@
                 <li>The title and channel name the &quot;My videos&quot; page received from YouTube for that video (see &quot;Third-Party Services&quot;), kept to show in the list</li>
             </ul>
         </li>
+        <li><strong>Rating Request</strong> (Chrome extension storage on this device, <code>chrome.storage.local</code>, never synced)
+            <ul>
+                <li>To decide when to offer a rating request in “My videos”, the extension counts a day when you start a loop and playback resumes after the loop returns to its start on the same local day. It skips Incognito windows. The mobile app does not count practice days.</li>
+                <li>The extension keeps only the first and most recent qualifying dates and the number of distinct days. It saves no video IDs or list of dates for this purpose. At seven days it replaces the count and dates with the date 14 days after your first practice day. Once it confirms that date has arrived, it keeps only an eligibility flag.</li>
+                <li>Just before showing the request, or if you open the rating link in settings first, the extension replaces this information with a flag to skip future requests. It never syncs, exports or sends this information off your device.</li>
+            </ul>
+        </li>
     </ol>
     <p>Each of the first four items above (loop section data, song beat maps, extension options and playlists) also stores the time it was last saved, so that the most recent change is kept when the same item changes in more than one place.</p>
     <p>If you turn on Google Drive sync, these four items are also copied to a hidden app folder in your own Google Drive (see "Google Drive Sync (Optional)" below).</p>
@@ -125,9 +132,9 @@
 
     <p>When you use Auto-detect (in the Beat Sync setup or a loop's menu), Full song or Listen and map (the button on a new video's panel), or, if you turn on "Listen automatically to new videos" in the options, when a video without a BPM plays from the start, the extension listens to the video's sound as it plays and analyzes it in your browser with a beat-detection model included in the extension, to find the tempo, time signature and first downbeat. For Full song it also compares how the sound changes from bar to bar (chords, instruments, loudness) to find the song's parts. Auto-detect listens for about 30 seconds (a loop's detection listens to the loop as it repeats), never more than two minutes. Full song and Listen and map listen while you play the song, up to the whole video (videos up to 30 minutes long). The sound is held only in memory until the analysis ends or you cancel it, and is never saved or sent anywhere. Only the results are saved: the tempo, time signature and beat sync offset listed above, and for Full song and Listen and map the song beat map with the song's parts and the loudness outline for the timeline. Auto-detect and Full song save them when you choose to apply them. Listen and map is for videos with no beat settings yet, so it applies the tempo as soon as it is found (after about 30 seconds) and the song beat map once it has heard the song (if you changed the beat settings while it listened, it asks first); you can change or remove them afterwards. Automatic listening is off unless you turn it on.</p>
 
-    <h3>Data We DO NOT Collect</h3>
+    <h3>Data the Extension Does Not Collect</h3>
     <ul class="no-collect">
-        <li>❌ Personal information (name, email, address). Google Drive sync does not ask for your name, email address or profile either</li>
+        <li>❌ Personal information (name, email, address). You can separately provide a reply email on the external feedback form</li>
         <li>❌ Your other files in Google Drive</li>
         <li>❌ Browsing history outside of YouTube</li>
         <li>❌ Videos you watch without saving practice settings (see "Versions 0.8.0 and Earlier" below)</li>
@@ -144,12 +151,13 @@
     </ul>
 
     <h2>How We Use Your Information</h2>
-    <p>The data collected is used <strong>exclusively</strong> for:</p>
+    <p>The practice data collected is used <strong>exclusively</strong> for:</p>
     <ol>
         <li><strong>Functionality:</strong> Storing your practice loop configurations for each YouTube video</li>
         <li><strong>Persistence:</strong> Remembering your settings when you return to a video</li>
         <li><strong>Synchronization:</strong> Optionally syncing your loop data across your Chrome browsers, with Chrome Sync (if it is turned on) or with Google Drive sync (if you connect it)</li>
         <li><strong>Audio Processing:</strong> Creating metronome click sounds, shifting the pitch of the video's sound, and, when you use Auto-detect, Full song or Listen and map (or turn on automatic listening), analyzing the sound to find the beat, all locally on your device (no audio is saved or transmitted)</li>
+        <li><strong>Rating Request:</strong> Deciding when to offer an optional Chrome Web Store rating in “My videos” and preventing repeat requests in this Chrome profile</li>
     </ol>
     <p>The use of information received by this extension adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use</a> requirements.</p>
     <p>Loop Practice for YouTube's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -161,8 +169,8 @@
         <li>Loop data and options are stored with Chrome's extension storage (<code>chrome.storage.sync</code>) in your Chrome profile</li>
         <li>Song beat maps are stored with Chrome's extension storage on this device (<code>chrome.storage.local</code>). Chrome Sync does not sync them; Google Drive sync copies them if you turn it on</li>
         <li>The panel layout is stored in the YouTube page's local storage on www.youtube.com</li>
-        <li>The extension never sends your data to us or to any third party. If you turn on Google Drive sync, it sends your data only to your own Google Drive (see below)</li>
-        <li>We do not operate any backend servers or databases</li>
+        <li>The extension does not send your saved practice settings to the developer. If you turn on Google Drive sync, it sends your data only to your own Google Drive (see below)</li>
+        <li>We use Google Forms and a private Google Sheet for feedback, separate from practice storage</li>
     </ul>
 
     <h3>Chrome Sync (Optional)</h3>
@@ -221,11 +229,18 @@
         <li>This happens only when you click the button. Google's privacy policy applies to that search</li>
     </ul>
 
+    <h3>Optional rating on the Chrome Web Store</h3>
+    <p>If you choose the rating link, the extension opens the Chrome Web Store reviews page in a new tab. Google’s privacy policy applies there. The link includes no practice data. The extension cannot tell whether you submitted a rating.</p>
+
+    <h3>Optional feedback via Google Forms</h3>
+    <p>Feedback is optional. Choosing the feedback link in the extension or mobile app opens Google Forms in your browser. Google’s privacy policy applies when you visit the form. The link contains only the form address. We do not track clicks or attach video details, practice data, diagnostics, audio, version, platform or account information.</p>
+    <p>If you submit the form, the developer receives your report type, message and platform, plus any version, video URL or reply email you choose to provide. The form does not automatically collect email addresses. We use responses to investigate bugs and improve the product, and use your email only to follow up on your feedback. Please omit sensitive information.</p>
+
     <h3>No Analytics or Tracking</h3>
     <ul>
         <li>We do <strong>not</strong> use Google Analytics</li>
         <li>We do <strong>not</strong> use any third-party tracking services</li>
-        <li>We do <strong>not</strong> collect usage statistics</li>
+        <li>We do <strong>not</strong> receive usage statistics from the extension or app</li>
         <li>We do <strong>not</strong> serve advertisements</li>
     </ul>
 
@@ -239,9 +254,10 @@
             </ul>
         </li>
         <li>The panel layout remains in the YouTube page's local storage until you clear site data for youtube.com; the playlist playback state ends when you close the tab</li>
-        <li>Data kept only on this device (the timeline's loudness outline, panel hints, looked-up titles and the Google Drive sync status) is removed when you uninstall the extension</li>
+        <li>Data kept only on this device (the timeline's loudness outline, panel hints, looked-up titles, rating request data and the Google Drive sync status) is removed when you uninstall the extension</li>
         <li>If you turned on Google Drive sync, the copy in your Google Drive remains until you delete it with "Disconnect" or in Google Drive's settings (see "Google Drive Sync (Optional)"). Uninstalling the extension does not delete it</li>
-        <li>We do not have the ability to access or delete your data remotely</li>
+        <li>We cannot access or delete your practice data on your device or in your own Google Drive</li>
+        <li>The developer manually deletes each response from Google Forms and its linked private Google Sheet within one year of submission. For earlier deletion, email us using the address under Contact Us and include the approximate submission date and enough detail to locate your response. Uninstalling the extension or app does not delete feedback. Google manages its own revision history and backups.</li>
     </ul>
 
     <h2>Your Rights</h2>
@@ -250,7 +266,7 @@
         <li><strong>Access:</strong> View the data saved for the current video in the practice panel, and every video you saved settings for on the &quot;My videos&quot; page</li>
         <li><strong>Delete:</strong> Remove any or all loop sections, or a video's song beat map, at any time, delete a video's saved settings or a playlist on the &quot;My videos&quot; page, and delete the Google Drive copy with "Disconnect"</li>
         <li><strong>Export:</strong> There is no export feature at this time</li>
-        <li><strong>Opt-out:</strong> Disconnect Google Drive sync on the options page, or uninstall the extension to stop all data collection</li>
+        <li><strong>Opt-out:</strong> Disconnect Google Drive sync on the options page. You can use the extension and app without submitting feedback</li>
     </ol>
 
     <h2>Children's Privacy</h2>
@@ -267,7 +283,7 @@
     <h2>Permissions Explained</h2>
     <p>Our extension requests the following Chrome permissions:</p>
     <ul>
-        <li><strong>storage:</strong> To save your loop configurations, playlists and options with Chrome's extension storage (<code>chrome.storage.sync</code>), and song beat maps, the timeline's loudness outline, panel hints, looked-up titles and the Google Drive sync status on this device (<code>chrome.storage.local</code>)</li>
+        <li><strong>storage:</strong> To save your loop configurations, playlists and options with Chrome's extension storage (<code>chrome.storage.sync</code>), and song beat maps, the timeline's loudness outline, panel hints, looked-up titles, rating request data and the Google Drive sync status on this device (<code>chrome.storage.local</code>)</li>
         <li><strong>identity:</strong> To connect your Google Drive when you turn on Google Drive sync. Chrome shows Google's sign-in and consent screen, and the extension asks only for access to its own hidden app data folder in your Google Drive</li>
         <li><strong>alarms:</strong> To sync with your Google Drive every 15 minutes while Google Drive sync is on</li>
         <li><strong>Site access (www.youtube.com):</strong> To show the loop practice panel on YouTube video pages and control the video's playback and pitch, and for the "My videos" page to ask YouTube for the title and channel name of a saved video whose title is not known (see "Third-Party Services"). The current version does not run on any other website (see "Versions 0.8.0 and Earlier")</li>
@@ -305,10 +321,10 @@
         <li>Right to data portability</li>
         <li>Right to object</li>
     </ul>
-    <p>To exercise these rights, uninstall the extension or contact us at the email above.</p>
+    <p>To exercise these rights, contact us at the email above.</p>
 
     <div class="summary">
-        <strong>Summary:</strong> Loop Practice for YouTube stores your practice loop data in your browser, and in a hidden app folder in your own Google Drive if you turn on Google Drive sync. We don't collect personal information, don't use analytics, and never send your data to us or any third party (Chrome Sync and Google Drive sync, if you turn them on, go to your own Google Account, the &quot;My videos&quot; page loads thumbnails and missing titles from YouTube, and the BPM search opens Google only when you click it).
+        <strong>Summary:</strong> Loop Practice for YouTube stores your practice loop data in your browser, and in a hidden app folder in your own Google Drive if you turn on Google Drive sync. The extension keeps a limited practice-day count and rating request status only on this device. If you submit feedback through Google Forms, we receive your response separately from your practice data.
     </div>
 </body>
 </html>
